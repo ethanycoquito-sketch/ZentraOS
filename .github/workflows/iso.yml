@@ -1,0 +1,14 @@
+name: Construir ISO de ZentraOS
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo bash construir-zentraos.sh
+      - run: gh release create "zentraos-${{ github.run_number }}" ZentraOS-Lite-* --title "ZentraOS Lite ${{ github.run_number }}" --notes "ISO y suma SHA-256"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          
